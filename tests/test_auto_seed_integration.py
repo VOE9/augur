@@ -7,19 +7,20 @@ prove: closing the "you must supply a realistic example" gap documented
 as a limitation in the original harness design."""
 from __future__ import annotations
 
-import shutil
 import tempfile
 from pathlib import Path
 
 import pytest
 
+from conftest import GCC_ASAN_MISSING
+
 from augur.harness.pipeline import HarnessPipeline, Verdict
 
 FIXTURES = Path(__file__).parent / "fixtures"
-GCC_MISSING = shutil.which("gcc") is None
+GCC_MISSING = GCC_ASAN_MISSING
 
 
-@pytest.mark.skipif(GCC_MISSING, reason="gcc not available")
+@pytest.mark.skipif(GCC_MISSING, reason="gcc with AddressSanitizer not available")
 def test_confirms_real_rtcon_fix_with_zero_human_supplied_seed():
     old_source = (FIXTURES / "rtcon_crash_old.c").read_text()
     new_source = (FIXTURES / "rtcon_crash_new.c").read_text()

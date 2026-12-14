@@ -1,13 +1,14 @@
 """Independent real-process checks for failed runs, including an actual timeout."""
 from pathlib import Path
-import shutil
 
 import pytest
+
+from conftest import GCC_ASAN_MISSING
 
 from augur.harness.pipeline import HarnessPipeline, Verdict
 from augur.harness.sanitizer_runner import SanitizerRunner
 
-needs_gcc = pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc unavailable")
+needs_gcc = pytest.mark.skipif(GCC_ASAN_MISSING, reason="gcc with AddressSanitizer unavailable")
 
 
 def test_missing_executable_is_failed_not_clean(tmp_path: Path):

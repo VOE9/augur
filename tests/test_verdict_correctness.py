@@ -18,18 +18,19 @@ new version crashing from length 23 onward.
 """
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 import pytest
 
+from conftest import GCC_ASAN_MISSING
+
 from augur.harness.pipeline import HarnessPipeline, Verdict
 
 FIXTURES = Path(__file__).parent / "fixtures"
-GCC_MISSING = shutil.which("gcc") is None
-needs_gcc = pytest.mark.skipif(GCC_MISSING, reason="gcc not available")
+GCC_MISSING = GCC_ASAN_MISSING
+needs_gcc = pytest.mark.skipif(GCC_MISSING, reason="gcc with AddressSanitizer not available")
 
 
 @needs_gcc

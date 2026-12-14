@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,38 @@ import pytest
 # FileNotFoundError at import time there and aborted collection of the
 # entire suite -- including the tests that need no git at all.
 GIT_MISSING = shutil.which("git") is None
+
+
+def _gcc_asan_works() -> bool:
+    """True only if gcc can build AND run an AddressSanitizer binary.
+
+    Finding `gcc` on PATH is not enough: the Windows CI image ships MinGW
+    gcc without libasan, so every harness test failed at link time with
+    `cannot find -lasan` instead of being skipped. Probing an actual
+    build keeps those tests skipped where ASan is unavailable, while the
+    Linux `asan-ground-truth` job still requires them to execute.
+    """
+    gcc = shutil.which("gcc")
+    if gcc is None:
+        return False
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "probe.c"
+        binary = Path(tmp) / "probe"
+        source.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+        try:
+            built = subprocess.run(
+                [gcc, "-fsanitize=address", str(source), "-o", str(binary)],
+                capture_output=True, timeout=60,
+            )
+            if built.returncode != 0:
+                return False
+            ran = subprocess.run([str(binary)], capture_output=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return ran.returncode == 0
+
+
+GCC_ASAN_MISSING = not _gcc_asan_works()
 
 VULNERABLE_SOURCE = '''#include <string.h>
 #include <stdlib.h>

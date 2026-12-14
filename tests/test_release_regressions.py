@@ -10,6 +10,8 @@ import sys
 
 import pytest
 
+from conftest import GCC_ASAN_MISSING
+
 from augur.harness.generator import DifferentialHarnessGenerator, UnsupportedSignatureError
 from augur.harness.pipeline import HarnessPipeline, Verdict
 from augur.harness.sanitizer_runner import SanitizerRunner
@@ -26,7 +28,7 @@ from augur.radar.engine import RadarEngine
 EXTRACTOR = FunctionExtractor(prefer_clang=False)
 OLD = 'void f(const char *src, int n) { char b[8]; memcpy(b, src, 8); (void)n; }'
 NEW = 'void f(const char *input, int count) { char b[8]; if (strlen(input) < 8) return; memcpy(b, input, 8); (void)count; }'
-needs_gcc = pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc unavailable")
+needs_gcc = pytest.mark.skipif(GCC_ASAN_MISSING, reason="gcc with AddressSanitizer unavailable")
 needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="git unavailable")
 PROJECT = Path(__file__).resolve().parents[1]
 

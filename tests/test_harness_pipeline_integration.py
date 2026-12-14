@@ -6,19 +6,20 @@ Needs gcc; not offline, but this is the one test that actually proves
 the tool works end to end, so it belongs in the suite regardless."""
 from __future__ import annotations
 
-import shutil
 import tempfile
 from pathlib import Path
 
 import pytest
 
+from conftest import GCC_ASAN_MISSING
+
 from augur.harness.pipeline import HarnessPipeline, Verdict
 
 FIXTURES = Path(__file__).parent / "fixtures"
-GCC_MISSING = shutil.which("gcc") is None
+GCC_MISSING = GCC_ASAN_MISSING
 
 
-@pytest.mark.skipif(GCC_MISSING, reason="gcc not available")
+@pytest.mark.skipif(GCC_MISSING, reason="gcc with AddressSanitizer not available")
 def test_confirms_real_rtcon_regression_fix():
     old_source = (FIXTURES / "rtcon_crash_old.c").read_text()
     new_source = (FIXTURES / "rtcon_crash_new.c").read_text()
@@ -44,7 +45,7 @@ def test_confirms_real_rtcon_regression_fix():
     assert old_crashes[0].length < 23
 
 
-@pytest.mark.skipif(GCC_MISSING, reason="gcc not available")
+@pytest.mark.skipif(GCC_MISSING, reason="gcc with AddressSanitizer not available")
 def test_no_difference_found_when_seed_never_reaches_the_sink():
     """If the seed doesn't contain the '#<index> ' prefix the function
     searches for, strstr() returns NULL and the vulnerable memcpy is
