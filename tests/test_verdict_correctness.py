@@ -18,6 +18,7 @@ new version crashing from length 23 onward.
 """
 from __future__ import annotations
 
+import platform
 import subprocess
 import tempfile
 from pathlib import Path
@@ -31,6 +32,11 @@ from augur.harness.pipeline import HarnessPipeline, Verdict
 FIXTURES = Path(__file__).parent / "fixtures"
 GCC_MISSING = GCC_ASAN_MISSING
 needs_gcc = pytest.mark.skipif(GCC_MISSING, reason="gcc with AddressSanitizer not available")
+
+# Integer division by zero raises SIGFPE on x86, but on ARM64 (including the
+# Apple Silicon macOS CI runners) SDIV returns 0 without trapping, so no FPE
+# can be produced there by dividing. The FPE checks only run where it traps.
+DIV_ZERO_TRAPS = platform.machine().lower() in {"x86_64", "amd64", "i386", "i686", "x86"}
 
 
 @needs_gcc
@@ -286,6 +292,8 @@ def test_real_signals_are_graded_by_what_they_evidence():
                 '  int *p = (int *)atoi(argv[1]); return *p;\n}\n',
     }
     expected = {"FPE": RunStatus.FAILED, "SEGV": RunStatus.ERROR}
+    if not DIV_ZERO_TRAPS:
+        del probes["FPE"]
 
     with _tempfile.TemporaryDirectory() as tmp:
         for signal_name, source in probes.items():
@@ -307,6 +315,7 @@ def test_real_signals_are_graded_by_what_they_evidence():
 
 
 @needs_gcc
+@pytest.mark.skipif(not DIV_ZERO_TRAPS, reason="integer division by zero does not trap on this architecture")
 def test_a_non_memory_fault_cannot_be_read_as_a_confirmed_memory_fix():
     """The whole point of grading signals by cause: a version that merely
     stopped dividing by zero must not be reported as a confirmed fix for a
