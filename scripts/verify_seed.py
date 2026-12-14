@@ -35,7 +35,7 @@ def run(compiler: str) -> dict:
     new_fn = extractor.find_function(new, "f")
     finding = UnboundedCopyDetector().find(old_fn.full_text, {"src"})
     rows = []
-    for seed in ("ABCD", "حسين", "é", "A\x00BC"):
+    for seed in ("ABCD", "مرحبا", "é", "A\x00BC"):
         row = {"seed": seed, "python_length": len(seed), "utf8_hex": seed.encode("utf-8").hex(),
                "utf8_length": len(seed.encode("utf-8"))}
         try:

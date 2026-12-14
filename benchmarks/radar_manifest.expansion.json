@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "reviewer": "Hussein",
+  "reviewer": "independent review",
   "review_date": "2026-10-02",
   "purpose": "Two additional projects, three disclosed security-fix controls (one semantically disclosed but engine eligible), one comment-only exploratory negative; no silent-fix labels.",
   "repositories": [
     {
       "name": "curl-CVE-2023-38545-disclosed-control",
-      "path": "../local-clones/curl-hussein-expansion-004",
+      "path": "../local-clones/curl-expansion-004",
       "upstream": "https://github.com/curl/curl.git",
       "revision": "fb4415d8aee6c1045be932a34fe6107c2f5ed147",
       "labels": [
@@ -33,13 +33,13 @@
           "normalized_original_message_sha256": "348d80a1bacd811917741c50cc9ce94949389e5bc608bd04a9a842f9fbf09306",
           "original_patch_sha256": "ed2002abf86f10eba31604374f4c29e2077d0e7c284dbf8da037b9d3c86485c3",
           "original_patch_source": "https://github.com/curl/curl/commit/fb4415d8aee6c1045be932a34fe6107c2f5ed147.patch",
-          "original_message_reproduction": "git -C local-clones/curl-hussein-expansion-004 show -s --format=%B fb4415d8aee6c1045be932a34fe6107c2f5ed147"
+          "original_message_reproduction": "git -C local-clones/curl-expansion-004 show -s --format=%B fb4415d8aee6c1045be932a34fe6107c2f5ed147"
         }
       ]
     },
     {
       "name": "libexpat-CVE-2022-25235-disclosed-control",
-      "path": "../local-clones/libexpat-hussein-expansion-004",
+      "path": "../local-clones/libexpat-expansion-004",
       "upstream": "https://github.com/libexpat/libexpat.git",
       "revision": "3f0a0cb644438d4d8e3294cd0b1245d0edb0c6c6",
       "labels": [
@@ -65,7 +65,7 @@
           "normalized_original_message_sha256": "b843e1e0fddbd8d9f0dfb42dbebf74c2340e2295f60f9a7f2560fe10066b7553",
           "original_patch_sha256": "ab9da6e0f80e8cc5726638e55f9ff76d34bcfbb2dba66707dc8fca2b2dfd61aa",
           "original_patch_source": "https://github.com/libexpat/libexpat/commit/3f0a0cb644438d4d8e3294cd0b1245d0edb0c6c6.patch",
-          "original_message_reproduction": "git -C local-clones/libexpat-hussein-expansion-004 show -s --format=%B 3f0a0cb644438d4d8e3294cd0b1245d0edb0c6c6"
+          "original_message_reproduction": "git -C local-clones/libexpat-expansion-004 show -s --format=%B 3f0a0cb644438d4d8e3294cd0b1245d0edb0c6c6"
         },
         {
           "sha": "5a8f5f1d4017d14a01822b57c089764a5b598a1c",
@@ -73,7 +73,7 @@
           "sample_role": "exploratory_reviewed_negative",
           "evidence": "https://github.com/libexpat/libexpat/commit/5a8f5f1d4017d14a01822b57c089764a5b598a1c",
           "original_subject": "Fix typos",
-          "reviewer": "Hussein",
+          "reviewer": "independent review",
           "review_date": "2026-10-02",
           "review_basis": "Read complete first-parent diff: four typo corrections in C/CMake comments across three files; no executable expression, declaration, literal or build command changed.",
           "changed_files": [
@@ -96,7 +96,7 @@
           "original_subject": "lib: Protect against billion laughs attacks (approach 3.0.21)",
           "original_body_summary": "No body; original message consists of the subject alone.",
           "normalized_original_message_sha256": "ee771a2ece3d5fcbf6be8fc6a03e6eb889b5aeca67fe4ab535c6abaf12534b22",
-          "original_message_reproduction": "git -C local-clones/libexpat-hussein-expansion-004 show -s --format=%B b1d039607d3d8a042bf0466bfcc1c0f104e353c8",
+          "original_message_reproduction": "git -C local-clones/libexpat-expansion-004 show -s --format=%B b1d039607d3d8a042bf0466bfcc1c0f104e353c8",
           "review_basis": "Official public PR 466 explicitly identifies CVE-2013-0340/CWE-776 and lists this exact fix commit; official 2.4.0 release changelog identifies PR 466 under security fixes for entity amplification attacks.",
           "correction_summary": "Add input-amplification accounting, bounded amplification defaults and an abort error for excessive entity expansion.",
           "selection": "Exploratory additional candidate selected after inspecting scan output; not held out.",

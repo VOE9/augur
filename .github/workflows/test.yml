@@ -71,7 +71,7 @@ jobs:
       - name: Run ASan-backed tests and fail if they were skipped
         run: |
           python -m pytest tests/ -q -rs --junitxml=/tmp/augur-tests.xml
-          python scripts/check_test_evidence_hussein.py /tmp/augur-tests.xml \
+          python scripts/check_test_evidence.py /tmp/augur-tests.xml \
             --require-case 'tests.test_release_regressions::test_conditional_guard_reproduces_real_overread' \
             --require-case 'tests.test_release_regressions::test_function_name_inside_return_type_compiles' \
             --require-case 'tests.test_release_regressions::test_provenance_follows_renames_and_worktrees' \
@@ -79,12 +79,12 @@ jobs:
             --require-case 'tests.test_auto_seed_integration::test_confirms_real_rtcon_fix_with_zero_human_supplied_seed' \
             --require-case 'tests.test_verdict_correctness::test_partial_fix_is_not_confirmed' \
             --require-case 'tests.test_verdict_correctness::test_regression_introduced_by_fix_is_reported' \
-            --require-case 'tests.test_runner_hussein::test_actual_new_timeout_cannot_confirm_actual_old_asan_error' \
+            --require-case 'tests.test_runner::test_actual_new_timeout_cannot_confirm_actual_old_asan_error' \
             --require-case 'tests.test_sanitizer_output_parsing::test_leaking_function_is_reported_clean_by_a_real_run' \
             --require-case 'tests.test_sanitizer_output_parsing::test_leak_detection_can_be_turned_back_on'
 
       - name: Verify isolated wheel installation and console commands
-        run: python scripts/check_release_hussein.py
+        run: python scripts/check_release.py
 
       - name: End-to-end against the real RTCON fix commit
         run: |

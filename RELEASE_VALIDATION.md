@@ -9,7 +9,7 @@ were preserved. No commit or push was performed as part of this verification.
 | --- | --- |
 | Ubuntu under WSL, Python 3.14.4, full suite including GCC/ASan and Clang | 176 passed, zero skipped |
 | Native Windows, Python 3.11.4 | 154 passed, 22 compiler/platform integration tests skipped |
-| Guard counterexamples (`scripts/verify_guard_hussein.py --compiler gcc`) | 0 mismatches |
+| Guard counterexamples (`scripts/verify_guard.py --compiler gcc`) | 0 mismatches |
 | pyflakes over `augur/`, `scripts/`, `tests/` | Clean |
 | Offline wheel build and isolated installation on WSL | 21 checks passed |
 | Offline wheel build and isolated installation on Windows | 21 checks passed |

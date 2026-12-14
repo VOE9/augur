@@ -1,4 +1,4 @@
-"""Hussein's independent checks against a real, merged Git history."""
+"""Independent checks against a real, merged Git history."""
 from __future__ import annotations
 
 import os
@@ -28,7 +28,7 @@ def merged_fix_repo(tmp_path: Path):
     repo = tmp_path / "merged-history"
     repo.mkdir()
     _git(repo, "init", "-q", "--initial-branch=main")
-    _git(repo, "config", "user.name", "Hussein review fixture")
+    _git(repo, "config", "user.name", "Review fixture")
     _git(repo, "config", "user.email", "review@example.invalid")
     _git(repo, "config", "commit.gpgsign", "false")
     (repo / "auth").mkdir()

@@ -1,4 +1,4 @@
-# Radar evaluation (Hussein)
+# Radar evaluation
 
 `scripts/benchmark_radar.py` evaluates a fixed history window against explicit,
 reviewed commit labels. It has no third party runtime dependency and needs Python
@@ -84,7 +84,7 @@ independent label review, rather than treating unknown candidates as negatives.
 Focused offline verification:
 
 ```powershell
-python -m pytest -q tests/test_radar_benchmark_hussein.py
+python -m pytest -q tests/test_radar_benchmark.py
 ```
 
 `radar_smoke_results.json` records a real disposable full-clone run on 2026-10-02

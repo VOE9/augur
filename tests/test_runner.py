@@ -1,4 +1,4 @@
-"""Independent real-process checks for HUS-001, including an actual timeout."""
+"""Independent real-process checks for failed runs, including an actual timeout."""
 from pathlib import Path
 import shutil
 

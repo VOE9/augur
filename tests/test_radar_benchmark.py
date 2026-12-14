@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "benchmark_radar.py"
-spec = importlib.util.spec_from_file_location("benchmark_radar_hussein", SCRIPT)
+spec = importlib.util.spec_from_file_location("benchmark_radar", SCRIPT)
 benchmark = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(benchmark)
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git required")

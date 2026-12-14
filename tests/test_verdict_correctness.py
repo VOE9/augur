@@ -184,7 +184,7 @@ def test_classify_is_pure_and_total():
 
 
 def test_failed_run_can_never_be_reported_as_confirmed():
-    """HUS-001. A timed-out, signalled, or unexplained run produces a
+    """A timed-out, signalled, or unexplained run produces a
     RunResult whose `crashed` is False, which used to read as "the new
     version did not crash" and produce a confirmed verdict for a version
     that was never shown to survive anything."""

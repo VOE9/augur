@@ -24,7 +24,7 @@ def test_introduction_and_tags_exclude_the_guarded_revision(tmp_path: Path):
         ).stdout.strip()
 
     git("init", "-q")
-    git("config", "user.name", "Hussein review fixture")
+    git("config", "user.name", "Review fixture")
     git("config", "user.email", "review@example.invalid")
     git("config", "commit.gpgsign", "false")
     safe = (

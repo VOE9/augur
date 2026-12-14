@@ -156,11 +156,11 @@ def test_unrelated_copy_is_not_reported():
         " memcpy(b, \"literal\", 8); puts(b); }"
     ) == []
 
-# --- Counterexamples supplied by Hussein in review 003 -------------------
+# --- Guard counterexamples from independent review ----------------------
 #
-# Each of these was reported by him as a case where the detector claimed
+# Each of these is a case where the detector claimed
 # `guarded=True` while AddressSanitizer reported a real buffer overflow.
-# The bodies are taken verbatim from `scripts/verify_guard_hussein.py` so the
+# The bodies are taken verbatim from `scripts/verify_guard.py` so the
 # two cannot drift apart; running that script under a real gcc remains the
 # end-to-end check that the overflow is real, and these tests are the fast
 # in-process assertions that the detector agrees with it.
@@ -217,8 +217,8 @@ def _guarded(body: str):
     return findings[0].guarded if findings else None
 
 
-def test_every_hussein_guard_counterexample_now_matches():
-    """Regression net for HUS-004. Before the fix, eight of these ten were
+def test_every_guard_counterexample_now_matches():
+    """Regression net for false guard recognition. Before the fix, eight of these ten were
     reported as guarded while ASan showed an overflow."""
     wrong = {name: _guarded(body) for name, (body, _) in GUARD_CASES.items()}
     for name, got in wrong.items():

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.check_test_evidence_hussein import evaluate_report
+from scripts.check_test_evidence import evaluate_report
 
 
 @pytest.mark.parametrize("xml,passed", [

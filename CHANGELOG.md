@@ -29,8 +29,8 @@
   identifiers that merely end in its name.
 - Stream `git log` stderr to a file so a large stderr cannot block the scan.
 
-Six defects were found by an independent review (`novehtieonr.md`, review
-001) and fixed. Three of them could each produce a *confirmed* result that
+Six defects were found by an independent review and fixed. Three of them
+could each produce a *confirmed* result that
 was not true, which is the one failure mode this project treats as
 unacceptable.
 

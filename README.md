@@ -295,7 +295,7 @@ verify that an isolated wheel installs and its console commands work:
 
 ```bash
 python3 -m pytest tests/ -q -rs
-python3 scripts/check_release_hussein.py
+python3 scripts/check_release.py
 ```
 
 GitHub Actions runs the portable suite on Linux, macOS and Windows, plus a

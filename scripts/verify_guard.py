@@ -1,6 +1,6 @@
 """Independent guard counterexamples; optionally compile/run them under ASan.
 
-Run from any directory: python scripts/verify_guard_hussein.py [--compiler gcc]
+Run from any directory: python scripts/verify_guard.py [--compiler gcc]
 This reports evidence without editing the detector or its existing tests.
 """
 from __future__ import annotations
@@ -60,7 +60,7 @@ def run(compiler: str | None) -> dict:
                 f"if (!src) return 3; memset(src, 'A', {length}); "
                 f"src[{length}] = '\\0'; f(src, 0); free(src); return 0; }}\n"
             )
-            with tempfile.TemporaryDirectory(prefix="hussein-guard-") as temp:
+            with tempfile.TemporaryDirectory(prefix="augur-guard-") as temp:
                 binary = Path(temp) / "probe"
                 runner = SanitizerRunner(compiler=compiler)
                 try:
@@ -82,7 +82,7 @@ def run(compiler: str | None) -> dict:
                     row["execution_failure"] = str(exc)
         results.append(row)
     return {
-        "reviewer": "Hussein", "compiler": compiler,
+        "reviewer": "independent review", "compiler": compiler,
         "detector_sha256_before": before,
         "detector_sha256_after": hashlib.sha256(detector_path.read_bytes()).hexdigest(),
         "mismatches": sum(not r["matches_expectation"] for r in results),

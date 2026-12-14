@@ -1,11 +1,11 @@
-# Independent dataset expansion — Hussein, started 2026-10-02; final review 2026-10-03
+# Independent dataset expansion — started 2026-10-02; final review 2026-10-03
 
 This adds two independently maintained projects to the known-fix data: curl and
 libexpat. The initial additions are **disclosed-fix exclusion controls**. After
 scanning libexpat, independent review added one comment-only negative and one
 semantically disclosed security-defense positive that the engine accepts. There
 are **zero verified silent-fix labels**. This is progress toward
-the release evaluation proposal, not completion of its sample or accuracy goals.
+a larger evaluation set, not completion of its sample or accuracy goals.
 
 Files: `radar_manifest.expansion.json` is schema 1 and can be read by the existing
 benchmark CLI; `radar_expansion_results.json` preserves verified source identity,

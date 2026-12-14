@@ -65,7 +65,7 @@ _SPRINTF_RE = re.compile(r"\bsprintf\s*\(\s*(\w+)\s*,\s*[^,]+,\s*([^;]+?)\s*\)")
 # while the reverse only produces work for a human to check.
 #
 # Established by counterexample, each with an AddressSanitizer run showing the
-# copy really does overflow (see scripts/verify_guard_hussein.py):
+# copy really does overflow (see scripts/verify_guard.py):
 #
 #   direction    `if (strlen(src) > 8) return;` returns when the input is too
 #                LONG. Only a `<`/`<=` comparison excludes inputs too SHORT.

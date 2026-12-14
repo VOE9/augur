@@ -85,7 +85,7 @@ def check_release() -> dict:
                 raise RuntimeError("Git is required for the real repository smoke check")
             repository = unrelated / "مستودع تجريبي"
             repository.mkdir()
-            for args in (("init", "-q"), ("config", "user.name", "حسين review"),
+            for args in (("init", "-q"), ("config", "user.name", "مراجع review"),
                          ("config", "user.email", "review@example.invalid"),
                          ("config", "commit.gpgsign", "false")):
                 run("fixture git " + args[0], [git, "-C", str(repository), *args], unrelated)
@@ -109,7 +109,7 @@ def check_release() -> dict:
             assert payload["qualified_count"] == len(payload["findings"])
             match, = [finding for finding in payload["findings"] if finding["commit"]["sha"] == sha]
             assert "تحسين" in match["commit"]["message"]
-            assert "حسين" in match["commit"]["author"]
+            assert "مراجع" in match["commit"]["author"]
             assert "defensive_diff_shape" in {s["name"] for s in match["signals"] if s["fired"]}
             evidence["checks"].append({"name": "strict JSON and Unicode metadata", "passed": True})
 
